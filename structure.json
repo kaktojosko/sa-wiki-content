@@ -111,6 +111,17 @@
                     ],
                     "difficulty": 4,
                     "word_count": 1136
+                },
+                {
+                    "title": "НФТ: RPS, SLA, RTO и RPO",
+                    "slug": "nfr-sla-rto-rpo",
+                    "tags": [
+                        "requirements",
+                        "architecture",
+                        "performance"
+                    ],
+                    "difficulty": 6,
+                    "word_count": 960
                 }
             ]
         },
@@ -156,6 +167,16 @@
                     ],
                     "difficulty": 6,
                     "word_count": 806
+                },
+                {
+                    "title": "C4-модель",
+                    "slug": "c4-model",
+                    "tags": [
+                        "modeling",
+                        "architecture"
+                    ],
+                    "difficulty": 6,
+                    "word_count": 980
                 }
             ]
         },
@@ -309,6 +330,27 @@
                     ],
                     "difficulty": 7,
                     "word_count": 1050
+                },
+                {
+                    "title": "Транзакции, ACID и изоляция",
+                    "slug": "sql-transactions-acid",
+                    "tags": [
+                        "sql",
+                        "database",
+                        "reliability"
+                    ],
+                    "difficulty": 7,
+                    "word_count": 980
+                },
+                {
+                    "title": "Оконные функции SQL",
+                    "slug": "sql-window-functions",
+                    "tags": [
+                        "sql",
+                        "database"
+                    ],
+                    "difficulty": 6,
+                    "word_count": 920
                 }
             ]
         },
@@ -461,6 +503,17 @@
                     ],
                     "difficulty": 7,
                     "word_count": 1020
+                },
+                {
+                    "title": "SOAP, WSDL и XSD",
+                    "slug": "soap-wsdl-xsd",
+                    "tags": [
+                        "api",
+                        "integration",
+                        "format"
+                    ],
+                    "difficulty": 6,
+                    "word_count": 980
                 }
             ]
         },

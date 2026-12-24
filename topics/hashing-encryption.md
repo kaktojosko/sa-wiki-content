@@ -4,31 +4,36 @@
 
 ```puml
 @startuml
+top to bottom direction
 skinparam componentStyle rectangle
+skinparam packageStyle rectangle
 
-package "1. Кодирование (Encoding)" {
+package "1. Кодирование (Encoding) - без ключа, обратимо кем угодно" {
   [Данные] as D1
   [Base64 / UTF-8] as E1
   [Закодированная строка] as R1
-  D1 -right-> E1 : без ключа
-  E1 -right-> R1 : обратимо кем угодно
+  D1 -right-> E1
+  E1 -right-> R1
 }
 
-package "2. Шифрование (Encryption)" {
+package "2. Шифрование (Encryption) - с ключом, обратимо только с ключом" {
   [Открытый текст] as D2
   [AES / RSA + Ключ] as E2
   [Шифротекст] as R2
-  D2 -right-> E2 : с ключом
-  E2 -right-> R2 : обратимо только с ключом
+  D2 -right-> E2
+  E2 -right-> R2
 }
 
-package "3. Хеширование (Hashing)" {
+package "3. Хеширование (Hashing) - без ключа, необратимо (в один конец)" {
   [Данные любого размера] as D3
   [SHA-256 / Argon2] as E3
   [Хеш фикс. длины] as R3
-  D3 -right-> E3 : без ключа
-  E3 -right-> R3 : необратимо (в один конец)
+  D3 -right-> E3
+  E3 -right-> R3
 }
+
+D1 -[hidden]down-> D2
+D2 -[hidden]down-> D3
 @enduml
 ```
 

@@ -298,6 +298,17 @@
                     ],
                     "difficulty": 5,
                     "word_count": 1329
+                },
+                {
+                    "title": "Индексы БД и EXPLAIN",
+                    "slug": "db-indexes-explain",
+                    "tags": [
+                        "sql",
+                        "database",
+                        "performance"
+                    ],
+                    "difficulty": 7,
+                    "word_count": 1050
                 }
             ]
         },
@@ -426,6 +437,30 @@
                     ],
                     "difficulty": 6,
                     "word_count": 1500
+                },
+                {
+                    "title": "Идемпотентность, Retry и Rate Limiting",
+                    "slug": "idempotency-retry",
+                    "tags": [
+                        "api",
+                        "rest",
+                        "integration",
+                        "reliability"
+                    ],
+                    "difficulty": 7,
+                    "word_count": 980
+                },
+                {
+                    "title": "gRPC, GraphQL и REST",
+                    "slug": "grpc-graphql-rest",
+                    "tags": [
+                        "api",
+                        "rest",
+                        "integration",
+                        "comparison"
+                    ],
+                    "difficulty": 7,
+                    "word_count": 1020
                 }
             ]
         },
@@ -490,6 +525,28 @@
                     ],
                     "difficulty": 6,
                     "word_count": 1163
+                },
+                {
+                    "title": "Кэширование и Redis",
+                    "slug": "caching-redis",
+                    "tags": [
+                        "architecture",
+                        "database",
+                        "performance"
+                    ],
+                    "difficulty": 7,
+                    "word_count": 980
+                },
+                {
+                    "title": "Паттерны Saga и Outbox",
+                    "slug": "saga-outbox",
+                    "tags": [
+                        "architecture",
+                        "integration",
+                        "event-driven"
+                    ],
+                    "difficulty": 8,
+                    "word_count": 1020
                 },
                 {
                     "title": "Аутентификация vs Авторизация",

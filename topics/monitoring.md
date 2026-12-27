@@ -31,54 +31,15 @@
 
 ## Практические примеры
 
-### Пример 1: Логирование в Python приложении
+### Пример 1: Структурированные логи в формате JSON
 
-Рассмотрим простой пример структурированного логирования в Python с использованием стандартной библиотеки `logging`. Структурированные логи (например, в формате JSON) значительно упрощают их последующий парсинг и анализ автоматизированными системами.
+В современных сервисах вместо произвольных текстовых строк используют структурированное логирование в формате JSON. Каждая запись содержит стандартный набор полей: время (`timestamp`), уровень серьёзности (`level`), идентификатор сквозного запроса (`trace_id`), имя сервиса и сообщение. Такой формат автоматически разбирается в ELK или Grafana Loki, и аналитик или инженер может за секунду отфильтровать все ошибки по конкретному заказу или пользователю.
 
-```python
-import logging
-import json
-import sys
-
-class JsonFormatter(logging.Formatter):
-    def format(self, record):
-        log_record = {
-            "timestamp": self.formatTime(record, self.datefmt),
-            "level": record.levelname,
-            "message": record.getMessage(),
-            "module": record.module,
-            "funcName": record.funcName,
-            "lineno": record.lineno
-        }
-        if record.exc_info:
-            log_record['exc_info'] = self.formatException(record.exc_info)
-        return json.dumps(log_record)
-
-# Настройка логгера
-logger = logging.getLogger('my_app')
-logger.setLevel(logging.INFO)
-
-handler = logging.StreamHandler(sys.stdout)
-handler.setFormatter(JsonFormatter())
-
-logger.addHandler(handler)
-
-def process_user_request(user_id):
-    logger.info(f"Processing request for user {user_id}")
-    try:
-        # Какой-то сложный процесс
-        result = 10 / 0
-    except ZeroDivisionError:
-        logger.error("An error occurred while processing the request", exc_info=True)
-
-process_user_request(123)
-```
-
-**Результат выполнения (вывод в stdout):**
+**Пример записей в логе сервиса заказов:**
 
 ```json
-{"timestamp": "...", "level": "INFO", "message": "Processing request for user 123", "module": "...", "funcName": "process_user_request", "lineno": ...}
-{"timestamp": "...", "level": "ERROR", "message": "An error occurred while processing the request", "module": "...", "funcName": "process_user_request", "lineno": ..., "exc_info": "..."}
+{"timestamp": "2026-04-12T10:15:22Z", "level": "INFO", "service": "order-service", "trace_id": "tr_9f41a2", "user_id": 123, "message": "Запрос на оформление заказа принят"}
+{"timestamp": "2026-04-12T10:15:23Z", "level": "ERROR", "service": "order-service", "trace_id": "tr_9f41a2", "user_id": 123, "error_code": "PAYMENT_TIMEOUT", "message": "Платёжный шлюз не ответил за 5000 мс"}
 ```
 
 ### Пример 2: Архитектура централизованного сбора логов

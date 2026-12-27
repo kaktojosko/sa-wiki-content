@@ -70,31 +70,14 @@ end
 @enduml
 ```
 
-## Пример создания и проверки JWT (Python)
+## Что проверяет сервер при получении JWT
 
-```python
-from datetime import datetime, timedelta, timezone
-import jwt
+Когда клиент присылает запрос с заголовком `Authorization: Bearer <access_token>`, бэкенд последовательно выполняет четыре проверки:
 
-SECRET_KEY = "replace-with-env-secret-key"
-
-payload = {
-    "sub": "usr_4821",
-    "role": "analyst",
-    "iat": datetime.now(timezone.utc),
-    "exp": datetime.now(timezone.utc) + timedelta(minutes=15),
-}
-
-token = jwt.encode(payload, SECRET_KEY, algorithm="HS256")
-
-try:
-    decoded = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
-    print("Токен валиден:", decoded["sub"])
-except jwt.ExpiredSignatureError:
-    print("Срок действия токена истек -> вернуть 401")
-except jwt.InvalidTokenError:
-    print("Невалидный токен -> вернуть 401")
-```
+1. **Формат и алгоритм (`alg`)** - токен состоит из трёх частей, а указанный в `Header` алгоритм входит в список разрешённых сервером (например, только `RS256`).
+2. **Криптографическая подпись** - подпись проверяется секретным ключом (`HS256`) или публичным ключом сервиса авторизации из `/.well-known/jwks.json` (`RS256`). Если кто-то подменил `role` в `Payload`, подпись не совпадёт.
+3. **Срок действия (`exp`)** - текущее серверное время меньше `exp`. Если срок истёк, сервер отвечает `401 Unauthorized`, и клиент идёт за новой парой токенов по `refresh_token`.
+4. **Издатель и получатель (`iss`, `aud`) и права (`role` / `scope`)** - токен выпущен доверенным Auth Service для нужного сервиса, а роли пользователя достаточно для запрошенного метода (иначе `403 Forbidden`).
 
 ## Типичные ошибки в требованиях к JWT
 

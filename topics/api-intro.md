@@ -28,39 +28,34 @@
 
 Представьте, что вы создаёте сайт, на котором хотите отображать актуальную погоду. Вместо того чтобы создавать собственную метеостанцию, вы можете воспользоваться API погодного сервиса, например, OpenWeatherMap.
 
-Вот как это может выглядеть на практике (пример на Python с использованием библиотеки `requests`):
+Вот как выглядит обмен данными между вашим сервисом и погодным API OpenWeatherMap.
 
-```python
-import requests
-import json
+**HTTP-запрос клиента:**
 
-# Ваш ключ API от OpenWeatherMap
-api_key = "ВАШ_API_КЛЮЧ"
-
-# Город, для которого вы хотите получить погоду
-city_name = "Москва"
-
-# Формируем URL для запроса к API
-url = f"http://api.openweathermap.org/data/2.5/weather?q={city_name}&appid={api_key}&units=metric&lang=ru"
-
-# Отправляем GET-запрос
-response = requests.get(url)
-
-# Проверяем, что запрос прошел успешно
-if response.status_code == 200:
-    # Получаем данные в формате JSON
-    data = response.json()
-
-    # Извлекаем нужную информацию
-    temperature = data['main']['temp']
-    description = data['weather'][0]['description']
-
-    print(f"Погода в городе {city_name}: {description}, температура: {temperature}°C")
-else:
-    print("Не удалось получить данные о погоде")
+```http
+GET /data/2.5/weather?q=Москва&appid=ВАШ_API_КЛЮЧ&units=metric&lang=ru HTTP/1.1
+Host: api.openweathermap.org
+Accept: application/json
 ```
 
-В этом примере мы отправляем `GET`-запрос к API OpenWeatherMap, передавая в качестве параметров название города и наш ключ API. В ответ мы получаем JSON-объект с подробной информацией о погоде, из которого мы извлекаем температуру и описание.
+**Ответ сервера (`200 OK`):**
+
+```json
+{
+  "name": "Москва",
+  "main": {
+    "temp": 18.5,
+    "humidity": 62
+  },
+  "weather": [
+    {
+      "description": "переменная облачность"
+    }
+  ]
+}
+```
+
+В этом примере клиент отправляет `GET`-запрос к API OpenWeatherMap, передавая в query-параметрах город, единицы измерения, язык и ключ доступа. В ответ сервер возвращает JSON-объект, из которого интерфейс берёт температуру и описание погоды. Если ключ неверный, сервер вернёт ошибку `401 Unauthorized`, а если город не найден - `404 Not Found`.
 
 ### Пример 2: REST API для блога
 

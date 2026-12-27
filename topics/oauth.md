@@ -64,34 +64,16 @@ sequenceDiagram
     GoogleResourceServer->>MyWebApp: Возвращает список контактов
 ```
 
-**Пример кода (Node.js с использованием `passport-google-oauth20`):**
+**Ключевые параметры обмена в Authorization Code Flow:**
 
-```javascript
-const passport = require('passport');
-const GoogleStrategy = require('passport-google-oauth20').Strategy;
+| Шаг | Направление | Что передаётся |
+| --- | --- | --- |
+| 1. Запрос разрешения | Клиент -> Сервер авторизации (редирект в браузере) | `client_id`, `redirect_uri`, `response_type=code`, `scope=contacts`, случайный `state` |
+| 2. Возврат кода | Сервер авторизации -> `redirect_uri` клиента | Одноразовый `code` и исходный `state` для защиты от CSRF |
+| 3. Обмен кода на токен | Бэкенд клиента -> Сервер авторизации (`POST /token`) | `code`, `client_id`, `client_secret` (или `code_verifier` при PKCE) |
+| 4. Доступ к данным | Клиент -> Сервер ресурсов | Заголовок `Authorization: Bearer <access_token>` |
 
-passport.use(new GoogleStrategy({
-    clientID: GOOGLE_CLIENT_ID,
-    clientSecret: GOOGLE_CLIENT_SECRET,
-    callbackURL: "http://www.example.com/auth/google/callback"
-  },
-  function(accessToken, refreshToken, profile, cb) {
-    // Здесь можно сохранить информацию о пользователе в базу данных
-    return cb(null, profile);
-  }
-));
-
-// Редирект на Google для аутентификации
-app.get('/auth/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
-
-// Callback URL после аутентификации
-app.get('/auth/google/callback', 
-  passport.authenticate('google', { failureRedirect: '/login' }),
-  function(req, res) {
-    // Успешная аутентификация, редирект на главную страницу.
-    res.redirect('/');
-  });
-```
+Обратите внимание: `access_token` никогда не попадает в адресную строку браузера - браузер получает только короткоживущий одноразовый `code`, а обмен на токен идёт напрямую между серверами.
 
 ### Пример 2: OpenID Connect для аутентификации
 
@@ -117,36 +99,9 @@ sequenceDiagram
     MyWebApp->>MyWebApp: Декодирует id_token и получает информацию о пользователе
 ```
 
-**Пример кода (Node.js с использованием `openid-client`):**
+**Что получает приложение в ответе от сервера авторизации:**
 
-```javascript
-const { Issuer } = require('openid-client');
-
-Issuer.discover('https://accounts.google.com')
-  .then(function (googleIssuer) {
-    const client = new googleIssuer.Client({
-      client_id: 'YOUR_CLIENT_ID',
-      client_secret: 'YOUR_CLIENT_SECRET',
-      redirect_uris: ['http://localhost:3000/cb'],
-      response_types: ['code'],
-    });
-
-    // Редирект на Google для аутентификации
-    const authorizationUrl = client.authorizationUrl({
-      scope: 'openid profile email',
-    });
-    res.redirect(authorizationUrl);
-
-    // Callback URL после аутентификации
-    app.get('/cb', async (req, res) => {
-      const params = client.callbackParams(req);
-      const tokenSet = await client.callback('http://localhost:3000/cb', params);
-      console.log('received and validated tokens %j', tokenSet);
-      console.log('validated ID Token claims %j', tokenSet.claims());
-      res.send('Success!');
-    });
-  });
-```
+Вместе с `access_token` (для вызова API) провайдер возвращает `id_token` в формате JWT. После проверки цифровой подписи приложение читает из него профиль пользователя (`sub` - стабильный ID аккаунта, `email`, `name`) и создаёт локальную сессию без лишнего запроса к внешнему API. Если нужны расширенные данные профиля, бэкенд дополнительно обращается к стандартному эндпоинту `/userinfo` с выданным `access_token`.
 
 ## Типичные ошибки и как их избежать
 
@@ -159,7 +114,7 @@ Issuer.discover('https://accounts.google.com')
 
 ### В чём разница между OAuth 2.0 и OpenID Connect (OIDC)?
 
-OAuth 2.0 - это протокол делегированной авторизации: он позволяет стороннему приложению получить ограниченный доступ (`scope`) к ресурсам пользователя через `access_token`, но сам по себе не стандартизирует, кто именно вошел. OpenID Connect (OIDC) - надстройка поверх OAuth 2.0 для аутентификации: она добавляет `id_token` (JWT с данными пользователя) и эндпоинт `/userinfo`.
+OAuth 2.0 - это протокол делегированной авторизации: он позволяет стороннему приложению получить ограниченный доступ (`scope`) к ресурсам пользователя через `access_token`, но сам по себе не стандартизирует, кто именно вошёл. OpenID Connect (OIDC) - надстройка поверх OAuth 2.0 для аутентификации: она добавляет `id_token` (JWT с данными пользователя) и эндпоинт `/userinfo`.
 
 ### Какой OAuth 2.0 flow выбрать для веб-приложения, SPA/мобильного приложения и межсервисного API?
 

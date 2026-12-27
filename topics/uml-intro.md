@@ -50,7 +50,7 @@ UML (Unified Modeling Language) — это унифицированный язы
 
 ```mermaid
 classDiagram
-    Customer <|-- Order
+    Customer "1" -- "*" Order
     Order "1" -- "*" OrderItem
     Product "1" -- "*" OrderItem
     Customer "1" -- "1" ShoppingCart
@@ -88,31 +88,11 @@ classDiagram
     }
 ```
 
-**Код на Python, соответствующий диаграмме:**
+**Как читать эту диаграмму аналитику:**
 
-```python
-class Customer:
-    def __init__(self, customer_id, name, email):
-        self.customer_id = customer_id
-        self.name = name
-        self.email = email
-        self.orders = []
-
-    def add_order(self, order):
-        self.orders.append(order)
-
-class Order:
-    def __init__(self, order_id, date, status):
-        self.order_id = order_id
-        self.date = date
-        self.status = status
-        self.order_items = []
-
-    def add_order_item(self, order_item):
-        self.order_items.append(order_item)
-
-# и так далее для остальных классов...
-```
+* Один покупатель (`Customer`) может оформить сколько угодно заказов (`1 -- *`), но имеет одну активную корзину (`1 -- 1`).
+* Каждый заказ (`Order`) состоит из одной или нескольких позиций (`OrderItem`), где фиксируются количество и цена товара на момент покупки.
+* Отдельная сущность `Product` хранит актуальный каталог, чтобы изменение цены в каталоге не переписывало сумму уже оформленных заказов.
 
 ### Пример 2: Диаграмма последовательности для процесса заказа
 

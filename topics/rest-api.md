@@ -117,3 +117,5 @@ gRPC передаёт данные в компактном бинарном фо
 - [HTTP-методы](/topic/http-methods) и [HTTP-коды ответов](/topic/http-codes) - базовый словарь REST
 - [Swagger / OpenAPI](/topic/swagger) - как формально описывать эндпоинты, схемы и ошибки для команды
 - [SOAP и другие протоколы](/topic/protocols) - альтернативы REST: SOAP (строгий XML/XSD-стандарт с WS-Security) и GraphQL (язык запросов для API, созданный в 2012 году и сейчас развиваемый независимым фондом GraphQL Foundation - один эндпоинт, клиент сам запрашивает нужный набор полей)
+- [Шаблон спецификации REST API](/topic/rest-api-spec-template) - готовый шаблон постановки задачи на метод API с таблицами полей, ошибками и OpenAPI 3.1
+- [WebSocket, SSE и Long Polling](/topic/websocket-sse-polling) - когда обычного REST-запроса недостаточно для мгновенного обновления данных

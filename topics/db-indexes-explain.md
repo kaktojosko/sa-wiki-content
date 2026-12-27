@@ -113,3 +113,5 @@ LIMIT 20;
 - [SQL Основы](sql-basics.md)
 - [SQL JOIN](sql-join.md)
 - [DBeaver и Navicat](dbeaver-navicat.md)
+- [Задачи по SQL с собеседований](/topic/sql-interview-tasks) - практические задачи на JOIN, оконные функции и оптимизацию запросов
+- [Шардирование, партиционирование и репликация БД](/topic/db-sharding-replication) - следующие шаги масштабирования после настройки индексов

@@ -25,6 +25,20 @@
                     "word_count": 1625
                 },
                 {
+                    "title": "Системный аналитик в 2027 году",
+                    "slug": "sa-in-2027",
+                    "tags": [
+                        "intro",
+                        "career",
+                        "ai",
+                        "llm",
+                        "architecture"
+                    ],
+                    "difficulty": 5,
+                    "word_count": 1820,
+                    "is_verified": true
+                },
+                {
                     "title": "Инструменты аналитика",
                     "slug": "analyst-tools",
                     "tags": [

@@ -118,6 +118,19 @@
           "word_count": 841
         },
         {
+          "title": "Критерии приёмки, DoR и DoD",
+          "slug": "acceptance-criteria-dor-dod",
+          "tags": [
+            "requirements",
+            "agile",
+            "quality",
+            "templates"
+          ],
+          "difficulty": 5,
+          "word_count": 1050,
+          "is_verified": true
+        },
+        {
           "title": "Use Case",
           "slug": "use-case",
           "tags": [
@@ -137,6 +150,31 @@
           ],
           "difficulty": 6,
           "word_count": 960
+        },
+        {
+          "title": "Шаблон ТЗ и SRS",
+          "slug": "srs-tz-template",
+          "tags": [
+            "requirements",
+            "documentation",
+            "templates"
+          ],
+          "difficulty": 6,
+          "word_count": 1180,
+          "is_verified": true
+        },
+        {
+          "title": "CRUD-матрица и матрица прав (RBAC)",
+          "slug": "crud-rbac-matrix",
+          "tags": [
+            "requirements",
+            "security",
+            "documentation",
+            "templates"
+          ],
+          "difficulty": 5,
+          "word_count": 1120,
+          "is_verified": true
         }
       ]
     },
@@ -367,6 +405,43 @@
           ],
           "difficulty": 6,
           "word_count": 920
+        },
+        {
+          "title": "Задачи по SQL с собеседований",
+          "slug": "sql-interview-tasks",
+          "tags": [
+            "sql",
+            "database",
+            "career"
+          ],
+          "difficulty": 7,
+          "word_count": 1350,
+          "is_verified": true
+        },
+        {
+          "title": "NoSQL vs SQL",
+          "slug": "nosql-vs-sql",
+          "tags": [
+            "database",
+            "architecture",
+            "comparison"
+          ],
+          "difficulty": 6,
+          "word_count": 1150,
+          "is_verified": true
+        },
+        {
+          "title": "Шардирование, партиционирование и репликация БД",
+          "slug": "db-sharding-replication",
+          "tags": [
+            "database",
+            "architecture",
+            "performance",
+            "reliability"
+          ],
+          "difficulty": 8,
+          "word_count": 1220,
+          "is_verified": true
         }
       ]
     },
@@ -477,6 +552,19 @@
           "word_count": 1009
         },
         {
+          "title": "Шаблон спецификации REST API",
+          "slug": "rest-api-spec-template",
+          "tags": [
+            "api",
+            "rest",
+            "documentation",
+            "templates"
+          ],
+          "difficulty": 7,
+          "word_count": 1280,
+          "is_verified": true
+        },
+        {
           "title": "Callback и Webhook",
           "slug": "callback-webhook",
           "tags": [
@@ -485,6 +573,19 @@
           ],
           "difficulty": 5,
           "word_count": 981
+        },
+        {
+          "title": "WebSocket, SSE и Long Polling",
+          "slug": "websocket-sse-polling",
+          "tags": [
+            "api",
+            "integration",
+            "network",
+            "comparison"
+          ],
+          "difficulty": 7,
+          "word_count": 1180,
+          "is_verified": true
         },
         {
           "title": "Виды интеграций",
@@ -616,6 +717,19 @@
           ],
           "difficulty": 8,
           "word_count": 1020
+        },
+        {
+          "title": "System Design: разбор кейсов",
+          "slug": "system-design-cases",
+          "tags": [
+            "architecture",
+            "career",
+            "reliability",
+            "performance"
+          ],
+          "difficulty": 8,
+          "word_count": 1480,
+          "is_verified": true
         },
         {
           "title": "Аутентификация vs Авторизация",

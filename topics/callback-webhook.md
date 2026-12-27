@@ -112,3 +112,4 @@ ORD --> PAY : 200 OK (принято в обработку)
 - [Идемпотентность, Retry и Rate Limiting](idempotency-retry.md)
 - [Синхронное vs Асинхронное](sync-vs-async.md)
 - [Виды интеграций](integration-types.md)
+- [WebSocket, SSE и Long Polling](/topic/websocket-sse-polling) - доставка событий в браузер и мобильное приложение

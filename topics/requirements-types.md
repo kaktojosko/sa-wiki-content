@@ -121,3 +121,6 @@ customer -- register
 - [Use Case](/topic/use-case) - как расписывать потоки, предусловия и исключения
 - [Диаграмма состояний](/topic/state-diagram) - помогает не пропустить переходы статусов вроде `PENDING_PAYMENT -> PAID / CANCELLED`
 - [Хеширование и шифрование](/topic/hashing-encryption) - как корректно формулировать НФТ по защите данных и паролей
+- [Шаблон ТЗ и SRS](/topic/srs-tz-template) - готовая структура спецификации требований с заполненным примером
+- [CRUD-матрица и матрица прав (RBAC)](/topic/crud-rbac-matrix) - проверка полноты требований и разграничение ролей
+- [Критерии приёмки, DoR и DoD](/topic/acceptance-criteria-dor-dod) - перевод требований в проверяемые сценарии Given-When-Then

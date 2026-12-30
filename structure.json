@@ -39,6 +39,39 @@
           "is_verified": true
         },
         {
+          "title": "Как стать системным аналитиком с нуля",
+          "slug": "how-to-become-sa",
+          "tags": [
+            "intro",
+            "career"
+          ],
+          "difficulty": 3,
+          "word_count": 1199,
+          "is_verified": true
+        },
+        {
+          "title": "Грейды аналитика: Junior, Middle, Senior",
+          "slug": "sa-grades-competencies",
+          "tags": [
+            "intro",
+            "career"
+          ],
+          "difficulty": 4,
+          "word_count": 855,
+          "is_verified": true
+        },
+        {
+          "title": "Резюме, тестовые задания и ошибки на собеседовании",
+          "slug": "sa-resume-and-interviews",
+          "tags": [
+            "intro",
+            "career"
+          ],
+          "difficulty": 5,
+          "word_count": 1009,
+          "is_verified": true
+        },
+        {
           "title": "Инструменты аналитика",
           "slug": "analyst-tools",
           "tags": [
@@ -96,6 +129,18 @@
           ],
           "difficulty": 5,
           "word_count": 1112
+        },
+        {
+          "title": "Выявление, приоритизация и управление требованиями",
+          "slug": "requirements-elicitation-and-management",
+          "tags": [
+            "requirements",
+            "documentation",
+            "templates"
+          ],
+          "difficulty": 5,
+          "word_count": 1222,
+          "is_verified": true
         },
         {
           "title": "User Story",
@@ -220,6 +265,17 @@
           ],
           "difficulty": 6,
           "word_count": 806
+        },
+        {
+          "title": "Class Diagram (диаграмма классов)",
+          "slug": "uml-class-diagram",
+          "tags": [
+            "uml",
+            "modeling"
+          ],
+          "difficulty": 6,
+          "word_count": 914,
+          "is_verified": true
         },
         {
           "title": "C4-модель",
